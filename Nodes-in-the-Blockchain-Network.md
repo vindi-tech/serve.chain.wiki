@@ -1,6 +1,8 @@
 # Network Nodes
 Nodes are points in the network which store the blockchain and send to other nodes for verification and synchronization. When using serve.coin, each user should create a node upon registration and this node should be unique. For the unique address each user should run the application on a unique port.
 
+![](https://cdn.dribbble.com/users/1484654/screenshots/4292957/attachments/979278/crypto_payments_2.png)
+
 ## Example
 
 **Alice :** http://localhost:3000/blocks
@@ -21,7 +23,7 @@ In the example lets say Bob send alice 1 token
 **Bob** would generate a new block 
 **NewBlock** : `{index: 1, hash:'0x0c0ek'},`
 
-**send**(Alice, Alice, 1)
+![](https://image.slidesharecdn.com/coqbzj2yqqwbi7l00aso-signature-8e37ebc6495c7d6063b42449e4cd455a3188d45846f27819820d9a9e52f6e6b3-poli-150514060710-lva1-app6892/95/bitcoin-cryptocurrency-19-638.jpg?cb=1431583748)
 
 ## Send
 The function **send()** creates the **next block** and performs a post request which is handled inside the application by Express.js
