@@ -175,11 +175,17 @@ In our example with a bad actor the above would return the invalid block which w
 
  V { index: 1, hash:'0x0c0ek', , votes: 3, totalUsers:3, poll: 100}
                             Compare   
- X { index: 1, hash:'0V9W', , votes: 3, totalUsers:1, poll: 33.3}, 
+ X { index: 1, hash:'0V9W', , votes: 3, totalUsers:1, poll: 33.3},
 
 
 
 Since Block V has more votes it goes into the main blockchain while Block X gets dropped and the node that created it Syncs the whole blockchain. Resulting in...
+
+
+|                              **Bob's**                         |                  Crook                            | 
+| -------------------------------------------------------------- |----------------------------------------           |
+| V { index: 1, hash:'0x0c0ek', , votes: 3, poll: 100}        | ~~V { index: 1, hash:'0x0c0ek',votes: 3, poll:33.3~~ |
+
 
 **Verified and Voted Blockchain**
 
