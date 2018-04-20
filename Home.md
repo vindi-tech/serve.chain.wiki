@@ -1,4 +1,8 @@
-![](https://hype.codes/sites/default/files/icons_for_articles/blue/crypto/blockchain.png)
+![](https://cdn.dribbble.com/users/1484654/screenshots/4292957/attachments/979277/crypto_payments_1.png)
+
+
+***
+
 # Welcome to the serve.chain wiki
 This is where you can find notes, status updates, and roadmaps to the serve.chain repo.
 
@@ -13,6 +17,8 @@ the repo includes several packages for interacting with various blockchain relat
 ## Contracts
 **Trading.js** :
  for deploying,creating, and interacting with a SmartContract that allows basic transactional exchange of a created token.
+
+![](https://cdn.dribbble.com/users/2203197/screenshots/4478621/blockchain_for_dribble_1x.jpg)
 
 
 
