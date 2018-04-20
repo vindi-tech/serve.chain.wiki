@@ -1,4 +1,4 @@
-
+![](https://hype.codes/sites/default/files/icons_for_articles/blue/crypto/blockchain.png)
 # Welcome to the serve.chain wiki
 This is where you can find notes, status updates, and roadmaps to the serve.chain repo.
 
