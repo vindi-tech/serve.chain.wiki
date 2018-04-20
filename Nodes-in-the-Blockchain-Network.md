@@ -23,6 +23,7 @@ In the example lets say Bob send alice 1 token
 
 **send**(Alice, Alice, 1)
 
+## Send
 The function **send()** creates the **next block** and performs a post request which is handled inside the application by Express.js
 
 When Bob performs the send function he also performs a post request to his own node so...
@@ -36,12 +37,12 @@ Which in more step by step detail would look like this :
 `NewBlock :{index: 1, hash:'0x0c0ek'},`
 
 
-## 1ST SEND 
+### 1ST SEND 
 this is where bob sends alice the coins and a copy of the block
 
 send('localhost:3000', 'Alice', 1)
 
-## 2ND SEND
+### 2ND SEND
 this is where Bob sends Alice the coins and sends himself a copy of the block
 
 send('localhost:3000', 'Alice', 1)
