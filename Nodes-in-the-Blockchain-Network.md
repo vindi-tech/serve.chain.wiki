@@ -46,9 +46,30 @@ this is where Bob sends Alice the coins and sends himself a copy of the block
 
 send('localhost:3000', 'Alice', 1)
 
-**Alice** 
+The result would be
+
+**ALICE'S COPY**
 
   **Previous Blockchain**
+`[`
+
+  `{ index: 0, hash :'000030w0w0'}, `
+
+`]`
+
+  **New Blockchain**
+
+`[`
+
+  `{ index: 0, hash :'000030w0w0'}, `
+
+  `{ index: 1, hash:'0x0c0ek' },`
+
+`]`
+
+**BOB'S COPY**
+
+**Previous Blockchain**
 `[
   { index: 0, hash :'000030w0w0'}, 
  ]`
@@ -59,16 +80,110 @@ send('localhost:3000', 'Alice', 1)
   { index: 1, hash:'0x0c0ek' },
  ]`
 
-**Bob**
-`[
-  { index: 0, hash :'000030w0w0'}, 
- ]`
+Compare to get the full blockchain
 
-  **New Blockchain**
-`[
-  { index: 0, hash :'000030w0w0'}, 
-  { index: 1, hash:'0x0c0ek' },
- ]`
+***
 
-When Bob performs the send function he also performs a post request to his own node
+**BLOCKCHAIN**
 
+                      **BOB'S**                                                             **ALIC**                                                                                                                                      
+
+               [                                                                         [
+                { index: 0, hash :'000030w0w0'},                                           { index: 0, hash:'000030w0w0'},           
+                { index: 1, hash:'0x0c0ek' },                                              { index: 1, hash:'0x0c0ek' },
+               ]                                                                         ]
+
+Total Users : 2
+
+Block[a].hash === Block[b].hash 
+
+***
+
+**MAIN BLOCKCHAIN**
+
+// there were 2 votes for yes and 2 users so the voting poll is 100%
+
+`[`
+  `{ index: 0, hash :'000030w0w0', votes: 2, totalUsers:2, poll: 100}, `
+
+  `{ index: 1, hash:'0x0c0ek', , votes: 2, totalUsers:2, poll: 100},`
+`]`
+
+***
+***
+
+**EXAMPLE INVALID BLOCKCHAIN**
+
+**ALICE'S COPY**
+
+`[`
+
+  `{ index: 0, hash :'000030w0w0'}, `
+
+  `{ index: 1, hash:'0x0c0ek' },`
+
+`]`
+
+**BOB'S COPY**
+
+
+`[`
+
+  `{ index: 0, hash :'000030w0w0'}, `
+
+  `{ index: 1, hash:'0x0c0ek' },`
+
+`]`
+
+**CROOK'S COPY**
+
+
+`[`
+
+  `{ index: 0, hash :'000030w0w0'}, `
+
+  `{ index: 1, hash:'0V9W' },`
+
+`]`
+
+Block[a].hash === Block[b].hash  && Block[c].hash === Block[b].hash && Block[c].hash === Block[a].hash
+if true return true
+else return Block.hash thats invalid // Block[1]
+
+***
+
+In our example with a bad actor the above would return the invalid block which would be Crook.Block[1]
+
+**UNVERIFIED BLOCKCHAIN**
+
+`[`
+
+  `{ index: 0, hash :'000030w0w0', votes: 3, totalUsers:3, poll: 100}, `
+
+  `{ index: 1, hash:'0x0c0ek', , votes: 3, totalUsers:3, poll: 100},`
+
+  `{ index: 1, hash:'0V9W', , votes: 3, totalUsers:1, poll: 33.3}, `
+
+`]`
+
+***
+
+**BLOCKS INTERFERING**
+
+ V { index: 1, hash:'0x0c0ek', , votes: 3, totalUsers:3, poll: 100}
+                            Compare   
+ X { index: 1, hash:'0V9W', , votes: 3, totalUsers:1, poll: 33.3}, 
+
+***
+
+Since Block V has more votes it goes into the main blockchain while Block X gets dropped and the node that created it Syncs the whole blockchain. Resulting in
+
+
+`[`
+
+  `{ index: 0, hash :'000030w0w0', votes: 3, totalUsers: 3, poll: 100}, `
+
+  `{ index: 1, hash:'0x0c0ek', votes: 2, totalUsers: 3, poll: 66.67},`
+
+ `]`
+***
