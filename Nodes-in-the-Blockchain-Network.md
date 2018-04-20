@@ -177,9 +177,11 @@ In our example with a bad actor the above would return the invalid block which w
                             Compare   
  X { index: 1, hash:'0V9W', , votes: 3, totalUsers:1, poll: 33.3}, 
 
-***
 
-Since Block V has more votes it goes into the main blockchain while Block X gets dropped and the node that created it Syncs the whole blockchain. Resulting in
+
+Since Block V has more votes it goes into the main blockchain while Block X gets dropped and the node that created it Syncs the whole blockchain. Resulting in...
+
+**Verified and Voted Blockchain**
 
 
 `[`
