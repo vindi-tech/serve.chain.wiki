@@ -122,8 +122,6 @@ A user wants to store their city and state privately but be able to be compensat
 
 
 
-| Tables        | Are           | Cool  |
-| ------------- |:-------------:| -----:|
-| col 3 is      | right-aligned | $1600 |
-| col 2 is      | centered      |   $12 |
-| zebra stripes | are neat      |    $1 |
+| Index         |  Permissions  | CompFee |          Data           | Hash  |
+| ------------- |:-------------:| ------: |-----------------------: |------:|
+|     1         |  private : 0  |  2.00   | name: 'jordan', age: 21 | 9L4Z1 |
