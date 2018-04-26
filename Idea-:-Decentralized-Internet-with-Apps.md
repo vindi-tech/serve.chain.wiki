@@ -59,7 +59,8 @@ Instead what if we store the users legal name? Well, here is how that would work
 
 ### The Results are Endless
 Allowing users to store any kind of data already puts us on the stage to allow exchange of this data between peers but imagine applications which can now access this data. User control and privacy aside for the moment. User jx930 can now use this block to sign up or share data with applications. We will get more into permissions and all that shortly.
-
+***
+***
 ## A New Block Structure : Morph Blocks
 This block structure allowing users to add any data will be called, "**Morph Blocks**," due to their ability to contain any data. I coined this phrase, in lack of a better. They can be used to store verifiable user data that remains in the users control by using linking them in a blockchain. The data can be sold or transferred to peers or applications like Facebook.
 
@@ -120,8 +121,12 @@ A user wants to store their city and state privately but be able to be compensat
 
          compensationFee { 2.00 }
 
+**Created Block**
 
-
+#### 9L4z1
 | Index         |  Permissions  | CompFee |          Data           | Hash  |
 | ------------- |:-------------:| ------: |-----------------------: |------:|
 |     1         |  private : 0  |  2.00   | name: 'jordan', age: 21 | 9L4Z1 |
+
+
+
