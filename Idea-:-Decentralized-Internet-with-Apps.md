@@ -64,8 +64,66 @@ Allowing users to store any kind of data already puts us on the stage to allow e
 This block structure allowing users to add any data will be called, "**Morph Blocks**," due to their ability to contain any data. I coined this phrase, in lack of a better. They can be used to store verifiable user data that remains in the users control by using linking them in a blockchain. The data can be sold or transferred to peers or applications like Facebook.
 
 ## Implementing Morph Blocks : For the User 🤵 
-We will discuss implementing the use of morph block's as well as provide some examples and use cases. In a lot of instances they're are multiple ways these blocks can be implemented and we will try to discuss them in detail.
+We will discuss implementing the use of morph block's as well as provide some examples and use cases. In a lot of instances they're are multiple ways these blocks can be implemented and we will try to discuss them in detail. When implementing blocks to hold data a user will select options that will determine how applications can interact with the data. Therefore allowing each user in the network to regulate how an app can interact with the data on the network. 
 
-### Storing Data 
-When implementing blocks to 'store'
+### Storing Data  
+A user should choose the data to store and choose whether it's open or private data. This is so when the block is shared across the network everyone knows the permissions of others and holds a copy.
+***
+*Let's do an example!*
 
+*Ex. f1* - A user wants to store their name and age.
+
+The user would need to input this data somehow in an interface almost like creating a "transaction" was done before with cryptocurrencies. This input would create a new block
+
+`index : 1,`
+
+`timestamp: 4/26/18 4:13:09am,`
+
+`previousHash: 8y5c9,`
+
+`hash: 9L4z1,`
+
+`   data : {`
+
+    `permissions: { public:0, private:1, }`
+
+      `message: {`
+    
+        `name: 'Jordan Wilson',`
+
+        `age: 21,`
+      
+        `}`
+
+    `}  `
+
+
+In this example the data is public which means free to be viewed by anyone whether user or an application
+***
+That's easy and the only extra thing we did different from the first example is add permissions. Since this user is publicly 'storing', the data and not selling or sharing we can just share this block and be finished.
+
+#### Storing Private Data
+Storing private data is different because it is what's most valuable to the user who created it. They dont want it to get out and dont want it used without being compensated. When creating this we could just change the permissions to private, and give the data a value a app has to pay to access it but that creates an issue. The data needs to be sold multiple times or at least have the ability to be. Imagine you are signing up for facebook. You want to add your state and city but want this to be private and only useable if compensated by the user. We could treat the data in block 9l4z1 as a token and send it off to facebook but then facebook would own that token and not the user. If the user wanted to go sign up for Google and use the same information that couldnt exchange the token because they just sold it to facebook. I think I have solved this by using the transaction method that Ethereum uses along with placing value on the data the same way a lot of cryptocurrencies do.
+
+##### Respendabilty
+A user wants to store their city and state privately but be able to be compensated for allowing access. This can be done by setting the permissions to private and the compensation fee to the desired value. 
+
+  header : 
+  
+        `index: 1,`
+
+        `hash: 9L4z1`
+
+  data : 
+
+         permissions { private: 0 }
+
+         compensationFee { 2.00 }
+
+
+
+| Tables        | Are           | Cool  |
+| ------------- |:-------------:| -----:|
+| col 3 is      | right-aligned | $1600 |
+| col 2 is      | centered      |   $12 |
+| zebra stripes | are neat      |    $1 |
